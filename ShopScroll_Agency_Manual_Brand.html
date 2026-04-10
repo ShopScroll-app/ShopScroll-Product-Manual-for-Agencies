@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopScroll Agency Manual</title>
+    <style>
+
+        
+        :root {
+            --primary-magenta: #ed308d;
+            --magenta-light: #f472b6;
+            --magenta-dark: #be185d;
+            --magenta-gradient: linear-gradient(135deg, #ed308d 0%, #f472b6 100%);
+            --accent-teal: #14b8a6;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --dark-bg: #0f172a;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-accent: #ed308d;
+            --border-light: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --highlight-bg: #fef3c7;
+            --highlight-text: #92400e;
+            --magenta-light-bg: #fdf2f8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Ubuntu', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            border: 2px solid var(--primary-magenta);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--magenta-gradient);
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-magenta);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(237, 48, 141, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--magenta-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-magenta);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1.5rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .icon.rocket { background: var(--primary-magenta); }
+        .icon.mobile { background: var(--magenta-light); }
+        .icon.content { background: var(--accent-purple); }
+        .icon.tech { background: var(--magenta-dark); }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .benefit-card {
+            background: var(--magenta-light-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-magenta);
+        }
+        
+        .benefit-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .bullet-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .bullet-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .bullet-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-magenta);
+            font-weight: bold;
+        }
+        
+        .highlight-box {
+            background: var(--magenta-light-bg);
+            border: 2px solid var(--primary-magenta);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .highlight-box .big-stat {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--magenta-dark);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-magenta);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid var(--border-light);
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary-magenta);
+            background: var(--magenta-light-bg);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-magenta);
+            margin: 1rem 0;
+        }
+        
+        .case-study {
+            background: var(--magenta-light-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-magenta);
+        }
+        
+        .case-study h4 {
+            color: var(--magenta-dark);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-magenta);
+            border-radius: 4px;
+        }
+        
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+        
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-magenta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            background: var(--primary-magenta);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .objection-card {
+            border-left: 4px solid var(--primary-magenta);
+            padding-left: 1rem;
+            background: var(--magenta-light-bg);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+        
+        .objection-card h4 {
+            color: var(--magenta-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .header {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <div class="header">
+
+            <h1>ShopScroll Product Manual for Agencies</h1>
+            <p class="subtitle">How to Sell ShopScroll to Your Shopify Clients</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">86%+</div>
+                    <div class="stat-label">Conversion Increase</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Zero</div>
+                    <div class="stat-label">Technical Overhead</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15min</div>
+                    <div class="stat-label">Setup Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Theme Compatible</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="section">
+            <h2><span class="icon rocket">⚡</span>Executive Summary</h2>
+            <p>ShopScroll is a Reels-style shoppable content widget for Shopify that transforms static ecommerce stores into engaging, scroll-based shopping experiences.</p>
+            
+            <div class="highlight-box">
+                <div class="big-stat">86%+ increase</div>
+                <p style="text-align: center; color: var(--magenta-dark); font-weight: 500;">in conversions and revenue, making it one of the highest-ROI apps you can recommend.</p>
+            </div>
+        </div>
+
+        <!-- What ShopScroll Does -->
+        <div class="section">
+            <h2><span class="icon mobile">📱</span>What ShopScroll Does</h2>
+            
+            <h3>The Core Problem</h3>
+            <ul class="bullet-list">
+                <li><strong>Static Shopify stores</strong> = high bounce rates, low engagement</li>
+                <li><strong>Existing content</strong> (UGC, lifestyle photos, videos) sits unused on social media</li>
+                <li><strong>Traditional product pages</strong> require multiple clicks to purchase</li>
+                <li><strong>Mobile shoppers</strong> expect Reel-style browsing experiences</li>
+            </ul>
+
+            <h3>The ShopScroll Solution</h3>
+            <p><strong>Native scrollable shopping feed</strong> that turns any Shopify store into an addictive, social-media-style discovery experience:</p>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <span class="checkmark">1</span>
+                    <div>
+                        <strong>Install</strong><br>
+                        One-click app from Shopify App Store (no coding)
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">2</span>
+                    <div>
+                        <strong>Add Content</strong><br>
+                        Upload videos, images, or import existing UGC
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">3</span>
+                    <div>
+                        <strong>Tag Products</strong><br>
+                        Link products directly in the scroll feed
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">4</span>
+                    <div>
+                        <strong>Go Live</strong><br>
+                        Widget activates instantly on any page
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Benefits -->
+        <div class="section">
+            <h2><span class="icon rocket">🚀</span>Key Benefits (Client ROI)</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>🚀 86%+ Conversion Increase</h4>
+                    <ul class="bullet-list">
+                        <li>Proven results across fashion, beauty, electronics, and home goods</li>
+                        <li>Shoppable content = fewer clicks to purchase</li>
+                        <li>Instant add-to-cart without page redirects</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>📱 Mobile-First Engagement</h4>
+                    <ul class="bullet-list">
+                        <li>Native Reel-style scrolling experience</li>
+                        <li>Keeps visitors browsing longer (↓ bounce rate)</li>
+                        <li>Perfect for Gen Z and millennial shoppers</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>🎯 Use Existing Content</h4>
+                    <ul class="bullet-list">
+                        <li>Repurpose UGC from Instagram, YouTube, customer photos</li>
+                        <li>No need to create new content</li>
+                        <li>Turn social proof into direct sales</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <h4>⚡ Zero Technical Overhead</h4>
+                    <ul class="bullet-list">
+                        <li>Compatible with ALL Shopify themes (including Online Store 2.0)</li>
+                        <li>Lightweight, performance-optimized</li>
+                        <li>Won't impact site speed or Core Web Vitals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfect Client Profile -->
+        <div class="section">
+            <h2><span class="icon content">🎯</span>Perfect Client Profile</h2>
+            
+            <div>
+                <h3 style="color: var(--success-text);">✅ Ideal Candidates</h3>
+                <ul class="bullet-list">
+                    <li><strong>Shopify stores</strong> with $10K+ monthly revenue</li>
+                    <li><strong>High bounce rates</strong> (60%+ typical for ecommerce)</li>
+                    <li><strong>Existing UGC/content</strong> on social media</li>
+                    <li><strong>Mobile traffic</strong> >50% of total visits</li>
+                    <li><strong>Visual products</strong> (fashion, beauty, lifestyle, electronics)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Competitive Advantages -->
+        <div class="section">
+            <h2><span class="icon tech">⚡</span>Competitive Advantages</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>ShopScroll</th>
+                        <th>Traditional Product Pages</th>
+                        <th>Other Apps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Conversion Lift</strong></td>
+                        <td style="color: var(--magenta-dark); font-weight: 600;">86%+ average</td>
+                        <td>Baseline</td>
+                        <td>10-30%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mobile Experience</strong></td>
+                        <td style="color: var(--magenta-dark); font-weight: 600;">Native TikTok-style</td>
+                        <td>Static grid</td>
+                        <td>Basic carousels</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Content Integration</strong></td>
+                        <td style="color: var(--magenta-dark); font-weight: 600;">Seamless UGC repurposing</td>
+                        <td>Separate social feeds</td>
+                        <td>Limited content types</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Setup Time</strong></td>
+                        <td style="color: var(--magenta-dark); font-weight: 600;">15 minutes</td>
+                        <td>N/A</td>
+                        <td>Hours/days</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Theme Compatibility</strong></td>
+                        <td style="color: var(--magenta-dark); font-weight: 600;">100% Shopify themes</td>
+                        <td>N/A</td>
+                        <td>Limited compatibility</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Revenue Models & Pricing -->
+        <div class="section">
+            <h2><span class="icon rocket">💰</span>Revenue Models & Pricing</h2>
+            
+            <h3>ShopScroll Pricing</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Starter</h4>
+                    <div class="price">$19<span style="font-size: 1rem;">/month</span></div>
+                    <p>Perfect for small-medium stores<br>2,500 Scrolls included</p>
+                </div>
+                <div class="pricing-card featured">
+                    <h4>Pro</h4>
+                    <div class="price">$39<span style="font-size: 1rem;">/month</span></div>
+                    <p>High-traffic stores with advanced analytics<br>7,500 Scrolls included</p>
+                </div>
+                <div class="pricing-card">
+                    <h4>Plus</h4>
+                    <div class="price">$58<span style="font-size: 1rem;">/month</span></div>
+                    <p>Large stores with custom integrations<br>25,000 Scrolls included</p>
+                </div>
+            </div>
+            
+            <h3>Agency Positioning</h3>
+            <ul class="bullet-list">
+                <li><strong>Setup fee:</strong> $500-1,500 (implementation + content strategy)</li>
+                <li><strong>Monthly management:</strong> $200-500 (content updates + optimization)</li>
+                <li><strong>Performance bonus:</strong> % of conversion increase achieved</li>
+            </ul>
+        </div>
+
+        <!-- Case Studies -->
+        <div class="section">
+            <h2><span class="icon content">📊</span>Case Studies & Social Proof</h2>
+            
+            <div class="case-study">
+                <h4>Fashion Retailer (Monthly Revenue: $100K)</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                    <div>
+                        <strong>Before:</strong> 2.3% conversion rate, 68% bounce rate
+                    </div>
+                    <div>
+                        <strong>After:</strong> 4.2% conversion rate (+83%), 41% bounce rate
+                    </div>
+                    <div style="color: var(--magenta-dark); font-weight: 600;">
+                        <strong>Result:</strong> Additional $83K monthly revenue
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 83%;"></div>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Beauty Brand (Monthly Revenue: $75K)</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                    <div>
+                        <strong>Before:</strong> 1.8% conversion rate, high cart abandonment
+                    </div>
+                    <div>
+                        <strong>After:</strong> 3.4% conversion rate (+89%), 23% lower abandonment
+                    </div>
+                    <div style="color: var(--magenta-dark); font-weight: 600;">
+                        <strong>Result:</strong> Additional $67K monthly revenue
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 89%;"></div>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Electronics Store (Monthly Revenue: $200K)</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                    <div>
+                        <strong>Before:</strong> 3.1% conversion rate, low mobile performance
+                    </div>
+                    <div>
+                        <strong>After:</strong> 5.8% conversion rate (+87%), mobile conversions doubled
+                    </div>
+                    <div style="color: var(--magenta-dark); font-weight: 600;">
+                        <strong>Result:</strong> Additional $174K monthly revenue
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 87%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Objections -->
+        <div class="section">
+            <h2><span class="icon mobile">💬</span>Sales Objections & Responses</h2>
+            
+            <div style="display: grid; gap: 1.5rem;">
+                <div class="objection-card">
+                    <h4>"We already have social media integration"</h4>
+                    <p><strong>Response:</strong> "ShopScroll isn't about displaying social feeds — it's about native shopping experiences. Instead of sending customers to Instagram, they buy directly in your store. Our clients see 86%+ conversion increases because there's zero friction between discovery and purchase."</p>
+                </div>
+                
+                <div class="objection-card">
+                    <h4>"Our site speed is already optimized"</h4>
+                    <p><strong>Response:</strong> "ShopScroll is built specifically for performance. It loads asynchronously and won't impact your Core Web Vitals. In fact, by reducing bounce rate and increasing time on site, it often improves your overall site metrics."</p>
+                </div>
+                
+                <div class="objection-card">
+                    <h4>"We don't have enough content"</h4>
+                    <p><strong>Response:</strong> "You probably have more content than you realize. Customer photos, behind-the-scenes videos, even product shots work perfectly. We'll audit your existing content and show you how to repurpose what you already have."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation -->
+        <div class="section">
+            <h2><span class="icon tech">🛠️</span>Implementation & Onboarding</h2>
+            
+            <h3>Phase 1: Pre-Installation (Agency)</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Audit existing content → Identify UGC, videos, lifestyle photos</div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Set expectations → 86%+ conversion increase timeline</div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Theme compatibility check → Works with all modern Shopify themes</div>
+                </div>
+            </div>
+            
+            <h3>Phase 2: Installation (10 minutes)</h3>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Install from Shopify App Store</div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Configure widget placement and styling</div>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✓</span>
+                    <div>Upload/import initial content batch</div>
+                </div>
+            </div>
+            
+            <h3>Phase 3: Content Strategy (Ongoing)</h3>
+            <ul class="bullet-list">
+                <li><strong>Week 1:</strong> Launch with 10-20 pieces of existing content</li>
+                <li><strong>Week 2-4:</strong> Add UGC from customers and social media</li>
+                <li><strong>Month 2+:</strong> Systematic content collection and optimization</li>
+            </ul>
+        </div>
+
+        <!-- Technical Specifications -->
+        <div class="section">
+            <h2><span class="icon tech">⚙️</span>Technical Specifications</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h3>Compatibility</h3>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <div>All Shopify themes (including Online Store 2.0)</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <div>Mobile responsive design</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <div>All modern browsers</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <div>GDPR compliant</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Performance</h3>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <span class="checkmark">⚡</span>
+                            <div>Asynchronous loading</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">⚡</span>
+                            <div>CDN-optimized content delivery</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">⚡</span>
+                            <div>Lazy loading for images/videos</div>
+                        </div>
+                        <div class="checklist-item">
+                            <span class="checkmark">⚡</span>
+                            <div>No impact on Core Web Vitals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact & Partnership -->
+        <div class="section">
+            <h2><span class="icon content">📞</span>Contact & Partnership</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h3>For Agency Partnerships</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9fdbfee9f6fbb1f9dfecf7f0efb2ecfcedf0f3f3feefefb1fcf0f2">[email&#160;protected]</a></li>
+                        <li><strong>Demo Link:</strong> Schedule Agency Demo</li>
+                        <li><strong>Documentation:</strong> Agency Portal</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Key Contacts</h3>
+                    <ul class="bullet-list">
+                        <li><strong>David</strong> → Founder & Business Development</li>
+                        <li><strong>Technical Team</strong> → Implementation support</li>
+                        <li><strong>Success Team</strong> → Client optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Transform Your Clients' Stores?</h2>
+            <p>ShopScroll transforms static Shopify stores into engaging, social-style shopping experiences. With proven 86%+ conversion increases and zero technical overhead, it's the highest-ROI app recommendation you can make to your clients.</p>
+          
